@@ -1,0 +1,74 @@
+<!-- title: 链表 -->
+<svg width="0" height="0" aria-hidden="true"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="m-a"/></marker><marker id="new" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="m-new"/></marker><marker id="cut" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="m-cut"/></marker></defs></svg>
+<article>
+<h2>链表结构</h2>
+<p>链表由节点串起来，节点在内存里不要求连续。每个节点存数据和指针。</p>
+<h3>单链表</h3>
+<p>只能从前往后走，尾节点指向 <code>nullptr</code>。</p>
+<svg viewBox="0 0 520 80" role="img" aria-label="单链表：每个节点只指向下一个节点"><text x="30" y="45" class="">head</text><path class="ln " d="M52 40H76" marker-end="url(#a)"/><g class="node "><rect x="80" y="22" width="32" height="36"/><text x="96.0" y="45" class="">1</text><rect x="112" y="22" width="40" height="36"/><text x="132.0" y="45" class="small">next</text></g><path class="ln " d="M152 40H196" marker-end="url(#a)"/><g class="node "><rect x="200" y="22" width="32" height="36"/><text x="216.0" y="45" class="">2</text><rect x="232" y="22" width="40" height="36"/><text x="252.0" y="45" class="small">next</text></g><path class="ln " d="M272 40H316" marker-end="url(#a)"/><g class="node "><rect x="320" y="22" width="32" height="36"/><text x="336.0" y="45" class="">3</text><rect x="352" y="22" width="40" height="36"/><text x="372.0" y="45" class="small">next</text></g><path class="ln " d="M392 40H432" marker-end="url(#a)"/><text x="454" y="45" class="">null</text></svg>
+<h3>双链表</h3>
+<p>多一个 <code>prev</code> 指针，前后都能走。</p>
+<svg viewBox="0 0 540 80" role="img" aria-label="双链表：节点同时指向前一个和后一个节点"><text x="22" y="45" class="">null</text><g class="node "><rect x="64" y="22" width="40" height="36"/><text x="84.0" y="45" class="small">prev</text><rect x="104" y="22" width="32" height="36"/><text x="120.0" y="45" class="">1</text><rect x="136" y="22" width="40" height="36"/><text x="156.0" y="45" class="small">next</text></g><path class="ln " d="M176 32H211" marker-end="url(#a)"/><path class="ln " d="M214 50H179" marker-end="url(#a)"/><g class="node "><rect x="214" y="22" width="40" height="36"/><text x="234.0" y="45" class="small">prev</text><rect x="254" y="22" width="32" height="36"/><text x="270.0" y="45" class="">2</text><rect x="286" y="22" width="40" height="36"/><text x="306.0" y="45" class="small">next</text></g><path class="ln " d="M326 32H361" marker-end="url(#a)"/><path class="ln " d="M364 50H329" marker-end="url(#a)"/><g class="node "><rect x="364" y="22" width="40" height="36"/><text x="384.0" y="45" class="small">prev</text><rect x="404" y="22" width="32" height="36"/><text x="420.0" y="45" class="">3</text><rect x="436" y="22" width="40" height="36"/><text x="456.0" y="45" class="small">next</text></g><path class="ln " d="M64 40H42" marker-end="url(#a)"/><path class="ln " d="M476 40H500" marker-end="url(#a)"/><text x="520" y="45" class="">null</text></svg>
+<h3>循环链表</h3>
+<p>尾节点指回头节点。</p>
+<svg viewBox="0 0 520 105" role="img" aria-label="循环链表：尾节点指回头节点"><text x="30" y="45" class="">head</text><path class="ln " d="M52 40H76" marker-end="url(#a)"/><g class="node "><rect x="80" y="22" width="32" height="36"/><text x="96.0" y="45" class="">1</text><rect x="112" y="22" width="40" height="36"/><text x="132.0" y="45" class="small">next</text></g><path class="ln " d="M152 40H196" marker-end="url(#a)"/><g class="node "><rect x="200" y="22" width="32" height="36"/><text x="216.0" y="45" class="">2</text><rect x="232" y="22" width="40" height="36"/><text x="252.0" y="45" class="small">next</text></g><path class="ln " d="M272 40H316" marker-end="url(#a)"/><g class="node "><rect x="320" y="22" width="32" height="36"/><text x="336.0" y="45" class="">3</text><rect x="352" y="22" width="40" height="36"/><text x="372.0" y="45" class="small">next</text></g><path class="ln " d="M392 40H420V92H96V62" marker-end="url(#a)"/></svg>
+</article>
+<article>
+<h2>初始化</h2>
+<h3>单链表</h3>
+<pre><code>struct ListNode {
+    int val;
+    ListNode* next;
+    ListNode(int x) : val(x), next(nullptr) {}
+};
+
+ListNode* head = new ListNode(1);
+head-&gt;next = new ListNode(2);
+head-&gt;next-&gt;next = new ListNode(3);</code></pre>
+<h3>双链表</h3>
+<pre><code>struct DListNode {
+    int val;
+    DListNode* prev;
+    DListNode* next;
+    DListNode(int x) : val(x), prev(nullptr), next(nullptr) {}
+};
+
+DListNode* head = new DListNode(1);
+DListNode* second = new DListNode(2);
+head-&gt;next = second;
+second-&gt;prev = head;</code></pre>
+<h3>循环链表</h3>
+<pre><code>ListNode* head = new ListNode(1);
+ListNode* second = new ListNode(2);
+head-&gt;next = second;
+second-&gt;next = head;</code></pre>
+</article>
+<article>
+<h2>添加节点（单链表）</h2>
+<h3>插入前</h3>
+<svg viewBox="0 0 440 80" role="img" aria-label="插入前：1 指向 3"><g class="node "><rect x="60" y="22" width="32" height="36"/><text x="76.0" y="45" class="">1</text><rect x="92" y="22" width="40" height="36"/><text x="112.0" y="45" class="small">next</text></g><g class="node "><rect x="300" y="22" width="32" height="36"/><text x="316.0" y="45" class="">3</text><rect x="332" y="22" width="40" height="36"/><text x="352.0" y="45" class="small">next</text></g><path class="ln " d="M132 40H296" marker-end="url(#a)"/><text x="75" y="16" class="">prev</text></svg>
+<h3>插入后</h3>
+<svg viewBox="0 0 440 140" role="img" aria-label="插入 2：先让 2 指向 3，再让 1 指向 2"><g class="node "><rect x="60" y="22" width="32" height="36"/><text x="76.0" y="45" class="">1</text><rect x="92" y="22" width="40" height="36"/><text x="112.0" y="45" class="small">next</text></g><g class="node "><rect x="300" y="22" width="32" height="36"/><text x="316.0" y="45" class="">3</text><rect x="332" y="22" width="40" height="36"/><text x="352.0" y="45" class="small">next</text></g><g class="node new"><rect x="180" y="90" width="32" height="36"/><text x="196.0" y="113" class="">2</text><rect x="212" y="90" width="40" height="36"/><text x="232.0" y="113" class="small">next</text></g><path class="ln cut" d="M132 40H296" marker-end="url(#cut)"/><path class="ln new" d="M128 58L180 92" marker-end="url(#new)"/><path class="ln new" d="M252 98L306 62" marker-end="url(#new)"/><text x="75" y="16" class="">prev</text><text x="292" y="98" class="new">①</text><text x="132" y="82" class="new">②</text></svg>
+<p>顺序不能反：先连后面，再改前面，否则会丢掉后半段。</p>
+<pre><code>void insertAfter(ListNode* prev, int val) {
+    ListNode* node = new ListNode(val);
+    node-&gt;next = prev-&gt;next;
+    prev-&gt;next = node;
+}</code></pre>
+</article>
+<article>
+<h2>删除节点（单链表）</h2>
+<h3>删除前</h3>
+<svg viewBox="0 0 440 100" role="img" aria-label="删除前"><g class="node "><rect x="40" y="30" width="32" height="36"/><text x="56.0" y="53" class="">1</text><rect x="72" y="30" width="40" height="36"/><text x="92.0" y="53" class="small">next</text></g><g class="node "><rect x="180" y="30" width="32" height="36"/><text x="196.0" y="53" class="">2</text><rect x="212" y="30" width="40" height="36"/><text x="232.0" y="53" class="small">next</text></g><g class="node "><rect x="320" y="30" width="32" height="36"/><text x="336.0" y="53" class="">3</text><rect x="352" y="30" width="40" height="36"/><text x="372.0" y="53" class="small">next</text></g><path class="ln " d="M112 48H176" marker-end="url(#a)"/><path class="ln " d="M252 48H316" marker-end="url(#a)"/><text x="55" y="24" class="">prev</text><text x="195" y="24" class="">target</text></svg>
+<h3>删除后</h3>
+<svg viewBox="0 0 440 116" role="img" aria-label="删除 2：1 直接指向 3"><g class="node "><rect x="40" y="50" width="32" height="36"/><text x="56.0" y="73" class="">1</text><rect x="72" y="50" width="40" height="36"/><text x="92.0" y="73" class="small">next</text></g><g class="node gone"><rect x="180" y="50" width="32" height="36"/><text x="196.0" y="73" class="">2</text><rect x="212" y="50" width="40" height="36"/><text x="232.0" y="73" class="small">next</text></g><g class="node "><rect x="320" y="50" width="32" height="36"/><text x="336.0" y="73" class="">3</text><rect x="352" y="50" width="40" height="36"/><text x="372.0" y="73" class="small">next</text></g><path class="ln cut" d="M112 68H176" marker-end="url(#cut)"/><path class="ln new" d="M92 50C130 4 300 4 340 46" marker-end="url(#new)"/><path class="ln cut" d="M252 68H316" marker-end="url(#cut)"/><text x="55" y="44" class="">prev</text><text x="195" y="106" class="">target</text></svg>
+<p>让 <code>prev</code> 跳过目标节点，再释放它的内存。</p>
+<pre><code>void deleteAfter(ListNode* prev) {
+    if (prev-&gt;next == nullptr) {
+        return;
+    }
+    ListNode* target = prev-&gt;next;
+    prev-&gt;next = target-&gt;next;
+    delete target;
+}</code></pre>
+</article>

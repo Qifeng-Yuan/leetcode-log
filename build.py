@@ -15,7 +15,13 @@ for f in sorted((root / "problems").glob("*.md")):
             p[name] = [l.removeprefix("- ") for l in text.strip().splitlines() if l]
     problems.append(p)
 
+notes = []
+for f in sorted((root / "knowledge").glob("*.html")):
+    text = f.read_text(encoding="utf-8")
+    notes.append({"title": re.search(r"<!-- title: (.*?) -->", text).group(1), "html": text})
+
 data = json.dumps(problems, ensure_ascii=False).replace("<", "\\u003c")
 page = (root / "template.html").read_text(encoding="utf-8").replace("__DATA__", data)
+page = page.replace("__NOTES__", json.dumps(notes, ensure_ascii=False).replace("<", "\\u003c"))
 (root / "index.html").write_text(page, encoding="utf-8")
 print(f"已生成 index.html，共 {len(problems)} 题")

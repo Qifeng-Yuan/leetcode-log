@@ -24,20 +24,32 @@ ul{margin:6px 0;padding-left:20px}
 code{background:var(--code);border-radius:4px;padding:1px 5px;font:13px/1.6 ui-monospace,Consolas,monospace}
 pre{background:var(--code);border:1px solid var(--line);border-radius:8px;padding:12px;overflow-x:auto;margin:10px 0 0}pre code{padding:0;background:none}
 .kw{color:var(--kw)}.ty{color:var(--ty)}.fn{color:var(--fn)}.num{color:var(--num)}.com{color:var(--com)}
+p{margin:6px 0}
+#mode{margin-bottom:0;border-bottom:1px solid var(--line);padding-bottom:12px}
+svg[viewBox]{display:block;width:100%;max-width:520px;margin:6px 0}
+svg text{fill:var(--fg);font:14px ui-monospace,Consolas,monospace;text-anchor:middle}
+svg text.small{font-size:11px;fill:var(--mut)}
+.node rect{fill:var(--code);stroke:var(--mut);stroke-width:1.2}
+.node.new rect{stroke:var(--acc);stroke-width:2}.node.gone{opacity:.4}
+.ln{fill:none;stroke:var(--fg);stroke-width:1.5}
+.ln.new{stroke:var(--acc);stroke-width:2}.ln.cut{stroke:var(--mut);stroke-dasharray:4 4;opacity:.6}
+.m-a{fill:var(--fg)}.m-new{fill:var(--acc)}.m-cut{fill:var(--mut)}
+svg text.new{fill:var(--acc)}
 </style>
 </head>
 <body>
 <main>
 <h1>LeetCode 笔记</h1>
+<nav id="mode"><button data-m="problems">题目</button><button data-m="notes">知识点</button></nav>
 <nav id="nav"></nav>
 <div id="list"></div>
 </main>
 <script>
-const P = __DATA__;
+const P = __DATA__, K = __NOTES__;
 let filter = '全部';
 const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 const md = s => esc(s).replace(/`([^`]+)`/g,'<code>$1</code>');
-const TOKEN = /(\/\/.*)|\b(if|else|for|while|return|break|continue)\b|\b(int|vector|unordered_map|void|bool|auto|INT_MAX)\b|\b(\d+)\b|\b([A-Za-z_]\w*)(?=\()/g;
+const TOKEN = /(\/\/.*)|\b(if|else|for|while|return|break|continue)\b|\b(int|vector|unordered_map|void|bool|auto|INT_MAX|struct|new|delete|nullptr|ListNode|DListNode)\b|\b(\d+)\b|\b([A-Za-z_]\w*)(?=\()/g;
 function highlight(src) {
   let out = '', last = 0;
   for (const m of src.matchAll(TOKEN)) {
@@ -48,7 +60,16 @@ function highlight(src) {
   return out + esc(src.slice(last));
 }
 const nav = document.getElementById('nav');
+let mode = location.hash === '#notes' ? 'notes' : 'problems', topic = 0;
 function render() {
+  for (const b of document.querySelectorAll('#mode button')) b.classList.toggle('on', b.dataset.m === mode);
+  if (mode === 'notes') {
+    nav.innerHTML = K.map((k, i) => `<button class="${i===topic?'on':''}" data-k="${i}">${k.title}</button>`).join('');
+    const list = document.getElementById('list');
+    list.innerHTML = K[topic].html;
+    for (const c of list.querySelectorAll('pre code')) c.innerHTML = highlight(c.textContent);
+    return;
+  }
   nav.innerHTML = ['全部', ...new Set(P.map(p => p.tag))]
     .map(t => `<button class="${t===filter?'on':''}" data-t="${t}">${t}</button>`).join('');
   document.getElementById('list').innerHTML = P.filter(p => filter==='全部' || p.tag===filter).map(p => `<article>
@@ -59,7 +80,20 @@ function render() {
 <pre><code>${highlight(p.code)}</code></pre>
 </article>`).join('');
 }
-nav.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { filter = b.dataset.t; render(); } });
+nav.addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  if (b.dataset.k !== undefined) topic = Number(b.dataset.k);
+  else filter = b.dataset.t;
+  render();
+});
+document.getElementById('mode').addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  mode = b.dataset.m;
+  location.hash = mode;
+  render();
+});
 render();
 </script>
 </body>

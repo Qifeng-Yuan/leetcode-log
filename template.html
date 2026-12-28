@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LeetCode 复习本</title>
+<meta name="claude:search" content="LeetCode 复习本：数组题的复习卡片网页，可按专题筛选、展开思路与 C++ 代码，并按间隔安排复习。">
+<style>
+:root{--bg:#f7f7f5;--card:#fff;--fg:#1f2328;--mut:#6b7280;--line:#e5e7eb;--acc:#2563eb;--code:#f3f4f6}
+@media(prefers-color-scheme:dark){:root{--bg:#111315;--card:#1a1d21;--fg:#e6e6e6;--mut:#9aa0a6;--line:#2d3238;--acc:#6ea8fe;--code:#101214}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.7 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 16px 80px}
+h1{margin:0 0 4px;font-size:24px}
+.mut{color:var(--mut);font-size:13px}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+button{font:inherit;cursor:pointer;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:4px 14px}
+button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:12px}
+h2{font-size:17px;margin:0}
+h2 a{color:inherit;text-decoration:none}h2 a:hover{color:var(--acc)}
+summary{cursor:pointer;color:var(--acc);margin-top:8px}
+ul{margin:6px 0;padding-left:20px}
+code{background:var(--code);border-radius:4px;padding:1px 5px;font-family:ui-monospace,Consolas,monospace;font-size:13px}
+pre{background:var(--code);border-radius:8px;padding:12px;overflow-x:auto}pre code{padding:0}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px}
+</style>
+</head>
+<body>
+<main>
+<h1>LeetCode 复习本</h1>
+<div class="mut">先回忆思路、自己写一遍，再展开对答案。</div>
+<nav id="nav"></nav>
+<div id="list"></div>
+</main>
+<script>
+const P = __DATA__, GAP = [3, 7, 21], DAY = 864e5;
+let store = {};
+try { store = JSON.parse(localStorage.getItem('lc-review')) || {}; } catch (e) {}
+let filter = '全部';
+const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const md = s => esc(s).replace(/`([^`]+)`/g,'<code>$1</code>');
+const list = a => '<ul>' + (a||[]).map(x => '<li>' + md(x) + '</li>').join('') + '</ul>';
+const today = () => new Date().setHours(0,0,0,0);
+const due = p => store[p.id] ? store[p.id].next : new Date(p.date + 'T00:00').getTime() + GAP[0]*DAY;
+function mark(id, ok) {
+  const level = ok ? Math.min((store[id]?.level ?? -1) + 1, 2) : 0;
+  store[id] = {level, next: today() + (ok ? GAP[level] : 1) * DAY};
+  try { localStorage.setItem('lc-review', JSON.stringify(store)); } catch (e) {}
+  render();
+}
+function render() {
+  const tags = ['全部', '今日复习', ...new Set(P.map(p => p.tag))];
+  const n = P.filter(p => due(p) <= today()).length;
+  nav.innerHTML = tags.map(t => `<button class="${t===filter?'on':''}" data-t="${t}">${t}${t==='今日复习'?` (${n})`:''}</button>`).join('');
+  const shown = P.filter(p => filter==='全部' || (filter==='今日复习' ? due(p) <= today() : p.tag===filter));
+  document.getElementById('list').innerHTML = shown.map(p => `<article>
+<h2><a href="${p.link}" target="_blank" rel="noopener">${p.id}. ${p.title} ↗</a></h2>
+<div class="mut">${p.difficulty} · ${p.tag} · ${p.status} · 下次复习 ${new Date(due(p)).toLocaleDateString('zh-CN')}</div>
+<div>${md((p['题意']||[]).join(' '))}</div>
+<details><summary>思路</summary>${list(p['思路'])}</details>
+<details><summary>易错点</summary>${list(p['易错点'])}</details>
+<details><summary>代码</summary><pre><code>${esc(p.code)}</code></pre></details>
+<div class="row"><span class="mut">复习结果：</span><button data-id="${p.id}" data-ok="1">记得</button><button data-id="${p.id}" data-ok="0">忘了</button></div>
+</article>`).join('') || '<div class="mut">今天没有要复习的题。</div>';
+}
+const nav = document.getElementById('nav');
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.t) { filter = b.dataset.t; render(); } else mark(b.dataset.id, b.dataset.ok === '1');
+});
+render();
+</script>
+</body>
+</html>

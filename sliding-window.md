@@ -26,7 +26,7 @@ int minSubArrayLen(int target, vector<int>& nums) {
 }
 ```
 
-## 最长：[904. 水果成篮](https://leetcode.cn/problems/fruit-into-baskets/)（看了答案）
+## 最长：[904. 水果成篮](https://leetcode.cn/problems/fruit-into-baskets/)
 
 即"最多含两种数的最长子数组"。记住三句话：右边进来；种类超了，左边出去；记录长度。
 
@@ -45,9 +45,3 @@ int totalFruit(vector<int>& fruits) {
     return result;
 }
 ```
-
-## 易错点
-
-- 209 的循环条件写成 `j < nums.size() - 1`，漏掉最后一个元素
-- 长度是 `j - i + 1`
-- 缩小用 `while`，不是 `if`

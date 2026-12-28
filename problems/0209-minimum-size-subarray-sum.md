@@ -3,8 +3,6 @@ id: 209
 title: 长度最小的子数组
 difficulty: 中等
 tag: 滑动窗口
-status: 参考题解
-date: 2026-12-27
 link: https://leetcode.cn/problems/minimum-size-subarray-sum/
 ---
 ## 题意
@@ -13,10 +11,6 @@ link: https://leetcode.cn/problems/minimum-size-subarray-sum/
 ## 思路
 - `j` 右移加进来
 - 和够了就记录长度并移出左边，用 `while`
-
-## 易错点
-- 子数组必须连续，不能挑最大值
-- `j < nums.size() - 1` 漏掉最后一个元素
 
 ## 代码
 ```cpp

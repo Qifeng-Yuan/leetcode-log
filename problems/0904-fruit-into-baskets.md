@@ -3,8 +3,6 @@ id: 904
 title: 水果成篮
 difficulty: 中等
 tag: 滑动窗口
-status: 看答案
-date: 2026-12-27
 link: https://leetcode.cn/problems/fruit-into-baskets/
 ---
 ## 题意
@@ -13,9 +11,6 @@ link: https://leetcode.cn/problems/fruit-into-baskets/
 ## 思路
 - 哈希表记录窗口里每种的个数
 - 种类超过 2 时从左边移出
-
-## 易错点
-- 数量减到 0 要 `erase`
 
 ## 代码
 ```cpp

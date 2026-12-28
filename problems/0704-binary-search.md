@@ -3,8 +3,6 @@ id: 704
 title: 二分查找
 difficulty: 简单
 tag: 二分查找
-status: 看提示
-date: 2026-12-27
 link: https://leetcode.cn/problems/binary-search/
 ---
 ## 题意
@@ -13,11 +11,6 @@ link: https://leetcode.cn/problems/binary-search/
 ## 思路
 - 闭区间 `[left, right]`
 - 每次丢掉一半
-
-## 易错点
-- `middle` 写在循环外，超时
-- 比较了下标而不是 `nums[middle]`
-- 要用 `left <= right`
 
 ## 代码
 ```cpp

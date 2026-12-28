@@ -3,8 +3,6 @@ id: 977
 title: 有序数组的平方
 difficulty: 简单
 tag: 双指针
-status: 改错后
-date: 2026-12-27
 link: https://leetcode.cn/problems/squares-of-a-sorted-array/
 ---
 ## 题意
@@ -13,9 +11,6 @@ link: https://leetcode.cn/problems/squares-of-a-sorted-array/
 ## 思路
 - 最大的平方一定在两端
 - 相向指针，从结果数组末尾往前填
-
-## 易错点
-- `i++` 写成 `i--`，下标 -1 越界
 
 ## 代码
 ```cpp

@@ -3,8 +3,6 @@ id: 34
 title: 查找元素的第一个和最后一个位置
 difficulty: 中等
 tag: 二分查找
-status: 看答案
-date: 2026-12-27
 link: https://leetcode.cn/problems/find-first-and-last-position-of-element-in-sorted-array/
 ---
 ## 题意
@@ -13,11 +11,6 @@ link: https://leetcode.cn/problems/find-first-and-last-position-of-element-in-so
 ## 思路
 - 两次二分：第一个位置返回 `left`
 - 最后一个位置返回 `right`
-
-## 易错点
-- 相等时没处理，死循环
-- 第二段的 `<=` 写成 `<`
-- 向后线性扫描是 O(n)
 
 ## 代码
 ```cpp

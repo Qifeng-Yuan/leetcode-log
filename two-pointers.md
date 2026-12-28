@@ -35,14 +35,8 @@ vector<int> sortedSquares(vector<int>& nums) {
 }
 ```
 
-## 题目与易错点
+## 题目
 
-**[27. 移除元素](https://leetcode.cn/problems/remove-element/)**：快慢指针模板题。
-
-**[283. 移动零](https://leetcode.cn/problems/move-zeroes/)**：保留非零元素，用 `swap` 把 0 换到后面。
-
-- 条件写成 `== 0`，结果 0 全跑到前面
-
-**[977. 有序数组的平方](https://leetcode.cn/problems/squares-of-a-sorted-array/)**：最大的平方一定在两端。
-
-- `i++` 写成 `i--`，下标变成 -1，越界
+- [27. 移除元素](https://leetcode.cn/problems/remove-element/)
+- [283. 移动零](https://leetcode.cn/problems/move-zeroes/)
+- [977. 有序数组的平方](https://leetcode.cn/problems/squares-of-a-sorted-array/)

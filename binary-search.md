@@ -26,15 +26,7 @@ int search(vector<int>& nums, int target) {
 
 找到第一个位置后，要检查下标是否越界、该位置是否等于 `target`。
 
-## 题目与易错点
+## 题目
 
-**[704. 二分查找](https://leetcode.cn/problems/binary-search/)**
-
-- `middle` 写在循环外，区间不缩小，超时
-- 比较了下标 `middle`，应该比较 `nums[middle]`
-- 闭区间要用 `left <= right`
-
-**[34. 查找元素的第一个和最后一个位置](https://leetcode.cn/problems/find-first-and-last-position-of-element-in-sorted-array/)**（看了答案）
-
-- 相等时没有分支处理，会死循环
-- 第二段二分的 `<=` 写成 `<`，输出 `[3,2]`
+- [704. 二分查找](https://leetcode.cn/problems/binary-search/)
+- [34. 查找元素的第一个和最后一个位置](https://leetcode.cn/problems/find-first-and-last-position-of-element-in-sorted-array/)

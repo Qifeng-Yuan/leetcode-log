@@ -3,72 +3,62 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>LeetCode 复习本</title>
-<meta name="claude:search" content="LeetCode 复习本：数组题的复习卡片网页，可按专题筛选、展开思路与 C++ 代码，并按间隔安排复习。">
+<title>LeetCode 笔记</title>
+<meta name="claude:search" content="LeetCode 笔记：数组题的单页网页，按类别筛选，每题有难度、类别、思路和彩色高亮的 C++ 代码。">
 <style>
-:root{--bg:#f7f7f5;--card:#fff;--fg:#1f2328;--mut:#6b7280;--line:#e5e7eb;--acc:#2563eb;--code:#f3f4f6}
-@media(prefers-color-scheme:dark){:root{--bg:#111315;--card:#1a1d21;--fg:#e6e6e6;--mut:#9aa0a6;--line:#2d3238;--acc:#6ea8fe;--code:#101214}}
+:root{--bg:#f7f7f5;--card:#fff;--fg:#1f2328;--mut:#6b7280;--line:#e5e7eb;--acc:#2563eb;--code:#f6f8fa;--kw:#cf222e;--ty:#0550ae;--fn:#8250df;--num:#b35900;--com:#57806a}
+@media(prefers-color-scheme:dark){:root{--bg:#111315;--card:#1a1d21;--fg:#e6e6e6;--mut:#9aa0a6;--line:#2d3238;--acc:#6ea8fe;--code:#0f1113;--kw:#ff7b72;--ty:#79c0ff;--fn:#d2a8ff;--num:#ffa657;--com:#7fae92}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.7 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
-main{max-width:760px;margin:0 auto;padding:24px 16px 80px}
-h1{margin:0 0 4px;font-size:24px}
-.mut{color:var(--mut);font-size:13px}
+main{max-width:760px;margin:0 auto;padding:24px 16px 60px}
+h1{margin:0;font-size:24px}
 nav{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
 button{font:inherit;cursor:pointer;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:4px 14px}
 button.on{background:var(--acc);border-color:var(--acc);color:#fff}
-article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:12px}
-h2{font-size:17px;margin:0}
-h2 a{color:inherit;text-decoration:none}h2 a:hover{color:var(--acc)}
-summary{cursor:pointer;color:var(--acc);margin-top:8px}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:14px}
+h2{font-size:17px;margin:0 0 6px}h2 a{color:inherit;text-decoration:none}h2 a:hover{color:var(--acc)}
+.tag{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:99px;padding:0 10px;margin-right:6px;color:var(--mut)}
+.简单{color:#0f9d8a}.中等{color:#c98a00}.困难{color:#e5484d}
 ul{margin:6px 0;padding-left:20px}
-code{background:var(--code);border-radius:4px;padding:1px 5px;font-family:ui-monospace,Consolas,monospace;font-size:13px}
-pre{background:var(--code);border-radius:8px;padding:12px;overflow-x:auto}pre code{padding:0}
-.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px}
+code{background:var(--code);border-radius:4px;padding:1px 5px;font:13px/1.6 ui-monospace,Consolas,monospace}
+pre{background:var(--code);border:1px solid var(--line);border-radius:8px;padding:12px;overflow-x:auto;margin:10px 0 0}pre code{padding:0;background:none}
+.kw{color:var(--kw)}.ty{color:var(--ty)}.fn{color:var(--fn)}.num{color:var(--num)}.com{color:var(--com)}
 </style>
 </head>
 <body>
 <main>
-<h1>LeetCode 复习本</h1>
-<div class="mut">先回忆思路、自己写一遍，再展开对答案。</div>
+<h1>LeetCode 笔记</h1>
 <nav id="nav"></nav>
 <div id="list"></div>
 </main>
 <script>
-const P = [{"id": "27", "title": "移除元素", "difficulty": "简单", "tag": "双指针", "status": "通过", "date": "2026-12-27", "link": "https://leetcode.cn/problems/remove-element/", "code": "int removeElement(vector\u003cint>& nums, int val) {\n    int slow = 0;\n    for (int fast = 0; fast \u003c nums.size(); fast++) {\n        if (nums[fast] != val) nums[slow++] = nums[fast];\n    }\n    return slow;\n}\n", "题意": ["原地删掉所有等于 `val` 的元素，返回剩余个数。"], "思路": ["快慢指针：`fast` 读，`slow` 写", "`if` 里写要保留的条件 `nums[fast] != val`"], "易错点": ["`slow \u003c= fast`，所以覆盖不会丢数据"]}, {"id": "34", "title": "查找元素的第一个和最后一个位置", "difficulty": "中等", "tag": "二分查找", "status": "看答案", "date": "2026-12-27", "link": "https://leetcode.cn/problems/find-first-and-last-position-of-element-in-sorted-array/", "code": "vector\u003cint> searchRange(vector\u003cint>& nums, int target) {\n    int left = 0, right = nums.size() - 1;\n    while (left \u003c= right) {          // 第一个 >= target\n        int middle = left + (right - left) / 2;\n        if (nums[middle] \u003c target) left = middle + 1;\n        else right = middle - 1;\n    }\n    int start = left;\n    if (start == nums.size() || nums[start] != target) return {-1, -1};\n\n    right = nums.size() - 1;\n    while (left \u003c= right) {          // 最后一个 \u003c= target\n        int middle = left + (right - left) / 2;\n        if (nums[middle] \u003c= target) left = middle + 1;\n        else right = middle - 1;\n    }\n    return {start, right};\n}\n", "题意": ["非递减数组中找 `target` 的起止下标，要求 O(log n)。"], "思路": ["两次二分：第一个位置返回 `left`", "最后一个位置返回 `right`"], "易错点": ["相等时没处理，死循环", "第二段的 `\u003c=` 写成 `\u003c`", "向后线性扫描是 O(n)"]}, {"id": "209", "title": "长度最小的子数组", "difficulty": "中等", "tag": "滑动窗口", "status": "参考题解", "date": "2026-12-27", "link": "https://leetcode.cn/problems/minimum-size-subarray-sum/", "code": "int minSubArrayLen(int target, vector\u003cint>& nums) {\n    int i = 0, sum = 0, result = INT_MAX;\n    for (int j = 0; j \u003c nums.size(); j++) {\n        sum += nums[j];\n        while (sum >= target) {\n            result = min(result, j - i + 1);\n            sum -= nums[i++];\n        }\n    }\n    return result == INT_MAX ? 0 : result;\n}\n", "题意": ["正整数数组，和 >= `target` 的最短连续子数组长度。"], "思路": ["`j` 右移加进来", "和够了就记录长度并移出左边，用 `while`"], "易错点": ["子数组必须连续，不能挑最大值", "`j \u003c nums.size() - 1` 漏掉最后一个元素"]}, {"id": "283", "title": "移动零", "difficulty": "简单", "tag": "双指针", "status": "看提示", "date": "2026-12-27", "link": "https://leetcode.cn/problems/move-zeroes/", "code": "void moveZeroes(vector\u003cint>& nums) {\n    int slow = 0;\n    for (int fast = 0; fast \u003c nums.size(); fast++) {\n        if (nums[fast] != 0) swap(nums[slow++], nums[fast]);\n    }\n}\n", "题意": ["原地把 0 移到末尾，非零元素顺序不变。"], "思路": ["`slow` 指向下一个非零元素的位置", "遇到非零就 `swap`"], "易错点": ["条件写成 `== 0`，0 全跑到前面", "`=` 和 `==` 混用"]}, {"id": "704", "title": "二分查找", "difficulty": "简单", "tag": "二分查找", "status": "看提示", "date": "2026-12-27", "link": "https://leetcode.cn/problems/binary-search/", "code": "int search(vector\u003cint>& nums, int target) {\n    int left = 0, right = nums.size() - 1;\n    while (left \u003c= right) {\n        int middle = left + (right - left) / 2;   // 必须在循环内\n        if (nums[middle] > target)      right = middle - 1;\n        else if (nums[middle] \u003c target) left = middle + 1;\n        else return middle;\n    }\n    return -1;\n}\n", "题意": ["有序数组中找 `target`，不存在返回 -1。"], "思路": ["闭区间 `[left, right]`", "每次丢掉一半"], "易错点": ["`middle` 写在循环外，超时", "比较了下标而不是 `nums[middle]`", "要用 `left \u003c= right`"]}, {"id": "904", "title": "水果成篮", "difficulty": "中等", "tag": "滑动窗口", "status": "看答案", "date": "2026-12-27", "link": "https://leetcode.cn/problems/fruit-into-baskets/", "code": "int totalFruit(vector\u003cint>& fruits) {\n    unordered_map\u003cint, int> cnt;   // 种类 -> 数量\n    int i = 0, result = 0;\n    for (int j = 0; j \u003c fruits.size(); j++) {\n        cnt[fruits[j]]++;\n        while (cnt.size() > 2) {\n            if (--cnt[fruits[i]] == 0) cnt.erase(fruits[i]);\n            i++;\n        }\n        result = max(result, j - i + 1);\n    }\n    return result;\n}\n", "题意": ["最多含两种数的最长连续子数组。"], "思路": ["哈希表记录窗口里每种的个数", "种类超过 2 时从左边移出"], "易错点": ["数量减到 0 要 `erase`"]}, {"id": "977", "title": "有序数组的平方", "difficulty": "简单", "tag": "双指针", "status": "改错后", "date": "2026-12-27", "link": "https://leetcode.cn/problems/squares-of-a-sorted-array/", "code": "vector\u003cint> sortedSquares(vector\u003cint>& nums) {\n    vector\u003cint> result(nums.size());\n    int k = nums.size() - 1;\n    for (int i = 0, j = nums.size() - 1; i \u003c= j;) {\n        if (nums[i] * nums[i] > nums[j] * nums[j]) {\n            result[k--] = nums[i] * nums[i];\n            i++;\n        } else {\n            result[k--] = nums[j] * nums[j];\n            j--;\n        }\n    }\n    return result;\n}\n", "题意": ["非递减数组，返回每个数平方后的有序数组。"], "思路": ["最大的平方一定在两端", "相向指针，从结果数组末尾往前填"], "易错点": ["`i++` 写成 `i--`，下标 -1 越界"]}], GAP = [3, 7, 21], DAY = 864e5;
-let store = {};
-try { store = JSON.parse(localStorage.getItem('lc-review')) || {}; } catch (e) {}
+const P = [{"id": "27", "title": "移除元素", "difficulty": "简单", "tag": "双指针", "link": "https://leetcode.cn/problems/remove-element/", "code": "int removeElement(vector\u003cint>& nums, int val) {\n    int slow = 0;\n    for (int fast = 0; fast \u003c nums.size(); fast++) {\n        if (nums[fast] != val) nums[slow++] = nums[fast];\n    }\n    return slow;\n}\n", "题意": ["原地删掉所有等于 `val` 的元素，返回剩余个数。"], "思路": ["快慢指针：`fast` 读，`slow` 写", "`if` 里写要保留的条件 `nums[fast] != val`"]}, {"id": "34", "title": "查找元素的第一个和最后一个位置", "difficulty": "中等", "tag": "二分查找", "link": "https://leetcode.cn/problems/find-first-and-last-position-of-element-in-sorted-array/", "code": "vector\u003cint> searchRange(vector\u003cint>& nums, int target) {\n    int left = 0, right = nums.size() - 1;\n    while (left \u003c= right) {          // 第一个 >= target\n        int middle = left + (right - left) / 2;\n        if (nums[middle] \u003c target) left = middle + 1;\n        else right = middle - 1;\n    }\n    int start = left;\n    if (start == nums.size() || nums[start] != target) return {-1, -1};\n\n    right = nums.size() - 1;\n    while (left \u003c= right) {          // 最后一个 \u003c= target\n        int middle = left + (right - left) / 2;\n        if (nums[middle] \u003c= target) left = middle + 1;\n        else right = middle - 1;\n    }\n    return {start, right};\n}\n", "题意": ["非递减数组中找 `target` 的起止下标，要求 O(log n)。"], "思路": ["两次二分：第一个位置返回 `left`", "最后一个位置返回 `right`"]}, {"id": "209", "title": "长度最小的子数组", "difficulty": "中等", "tag": "滑动窗口", "link": "https://leetcode.cn/problems/minimum-size-subarray-sum/", "code": "int minSubArrayLen(int target, vector\u003cint>& nums) {\n    int i = 0, sum = 0, result = INT_MAX;\n    for (int j = 0; j \u003c nums.size(); j++) {\n        sum += nums[j];\n        while (sum >= target) {\n            result = min(result, j - i + 1);\n            sum -= nums[i++];\n        }\n    }\n    return result == INT_MAX ? 0 : result;\n}\n", "题意": ["正整数数组，和 >= `target` 的最短连续子数组长度。"], "思路": ["`j` 右移加进来", "和够了就记录长度并移出左边，用 `while`"]}, {"id": "283", "title": "移动零", "difficulty": "简单", "tag": "双指针", "link": "https://leetcode.cn/problems/move-zeroes/", "code": "void moveZeroes(vector\u003cint>& nums) {\n    int slow = 0;\n    for (int fast = 0; fast \u003c nums.size(); fast++) {\n        if (nums[fast] != 0) swap(nums[slow++], nums[fast]);\n    }\n}\n", "题意": ["原地把 0 移到末尾，非零元素顺序不变。"], "思路": ["`slow` 指向下一个非零元素的位置", "遇到非零就 `swap`"]}, {"id": "704", "title": "二分查找", "difficulty": "简单", "tag": "二分查找", "link": "https://leetcode.cn/problems/binary-search/", "code": "int search(vector\u003cint>& nums, int target) {\n    int left = 0, right = nums.size() - 1;\n    while (left \u003c= right) {\n        int middle = left + (right - left) / 2;   // 必须在循环内\n        if (nums[middle] > target)      right = middle - 1;\n        else if (nums[middle] \u003c target) left = middle + 1;\n        else return middle;\n    }\n    return -1;\n}\n", "题意": ["有序数组中找 `target`，不存在返回 -1。"], "思路": ["闭区间 `[left, right]`", "每次丢掉一半"]}, {"id": "904", "title": "水果成篮", "difficulty": "中等", "tag": "滑动窗口", "link": "https://leetcode.cn/problems/fruit-into-baskets/", "code": "int totalFruit(vector\u003cint>& fruits) {\n    unordered_map\u003cint, int> cnt;   // 种类 -> 数量\n    int i = 0, result = 0;\n    for (int j = 0; j \u003c fruits.size(); j++) {\n        cnt[fruits[j]]++;\n        while (cnt.size() > 2) {\n            if (--cnt[fruits[i]] == 0) cnt.erase(fruits[i]);\n            i++;\n        }\n        result = max(result, j - i + 1);\n    }\n    return result;\n}\n", "题意": ["最多含两种数的最长连续子数组。"], "思路": ["哈希表记录窗口里每种的个数", "种类超过 2 时从左边移出"]}, {"id": "977", "title": "有序数组的平方", "difficulty": "简单", "tag": "双指针", "link": "https://leetcode.cn/problems/squares-of-a-sorted-array/", "code": "vector\u003cint> sortedSquares(vector\u003cint>& nums) {\n    vector\u003cint> result(nums.size());\n    int k = nums.size() - 1;\n    for (int i = 0, j = nums.size() - 1; i \u003c= j;) {\n        if (nums[i] * nums[i] > nums[j] * nums[j]) {\n            result[k--] = nums[i] * nums[i];\n            i++;\n        } else {\n            result[k--] = nums[j] * nums[j];\n            j--;\n        }\n    }\n    return result;\n}\n", "题意": ["非递减数组，返回每个数平方后的有序数组。"], "思路": ["最大的平方一定在两端", "相向指针，从结果数组末尾往前填"]}];
 let filter = '全部';
 const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 const md = s => esc(s).replace(/`([^`]+)`/g,'<code>$1</code>');
-const list = a => '<ul>' + (a||[]).map(x => '<li>' + md(x) + '</li>').join('') + '</ul>';
-const today = () => new Date().setHours(0,0,0,0);
-const due = p => store[p.id] ? store[p.id].next : new Date(p.date + 'T00:00').getTime() + GAP[0]*DAY;
-function mark(id, ok) {
-  const level = ok ? Math.min((store[id]?.level ?? -1) + 1, 2) : 0;
-  store[id] = {level, next: today() + (ok ? GAP[level] : 1) * DAY};
-  try { localStorage.setItem('lc-review', JSON.stringify(store)); } catch (e) {}
-  render();
-}
-function render() {
-  const tags = ['全部', '今日复习', ...new Set(P.map(p => p.tag))];
-  const n = P.filter(p => due(p) <= today()).length;
-  nav.innerHTML = tags.map(t => `<button class="${t===filter?'on':''}" data-t="${t}">${t}${t==='今日复习'?` (${n})`:''}</button>`).join('');
-  const shown = P.filter(p => filter==='全部' || (filter==='今日复习' ? due(p) <= today() : p.tag===filter));
-  document.getElementById('list').innerHTML = shown.map(p => `<article>
-<h2><a href="${p.link}" target="_blank" rel="noopener">${p.id}. ${p.title} ↗</a></h2>
-<div class="mut">${p.difficulty} · ${p.tag} · ${p.status} · 下次复习 ${new Date(due(p)).toLocaleDateString('zh-CN')}</div>
-<div>${md((p['题意']||[]).join(' '))}</div>
-<details><summary>思路</summary>${list(p['思路'])}</details>
-<details><summary>易错点</summary>${list(p['易错点'])}</details>
-<details><summary>代码</summary><pre><code>${esc(p.code)}</code></pre></details>
-<div class="row"><span class="mut">复习结果：</span><button data-id="${p.id}" data-ok="1">记得</button><button data-id="${p.id}" data-ok="0">忘了</button></div>
-</article>`).join('') || '<div class="mut">今天没有要复习的题。</div>';
+const TOKEN = /(\/\/.*)|\b(if|else|for|while|return|break|continue)\b|\b(int|vector|unordered_map|void|bool|auto|INT_MAX)\b|\b(\d+)\b|\b([A-Za-z_]\w*)(?=\()/g;
+function highlight(src) {
+  let out = '', last = 0;
+  for (const m of src.matchAll(TOKEN)) {
+    const cls = ['com','kw','ty','num','fn'][m.slice(1).findIndex(x => x !== undefined)];
+    out += esc(src.slice(last, m.index)) + `<span class="${cls}">${esc(m[0])}</span>`;
+    last = m.index + m[0].length;
+  }
+  return out + esc(src.slice(last));
 }
 const nav = document.getElementById('nav');
-document.addEventListener('click', e => {
-  const b = e.target.closest('button'); if (!b) return;
-  if (b.dataset.t) { filter = b.dataset.t; render(); } else mark(b.dataset.id, b.dataset.ok === '1');
-});
+function render() {
+  nav.innerHTML = ['全部', ...new Set(P.map(p => p.tag))]
+    .map(t => `<button class="${t===filter?'on':''}" data-t="${t}">${t}</button>`).join('');
+  document.getElementById('list').innerHTML = P.filter(p => filter==='全部' || p.tag===filter).map(p => `<article>
+<h2><a href="${p.link}" target="_blank" rel="noopener">${p.id}. ${p.title}</a></h2>
+<span class="tag ${p.difficulty}">${p.difficulty}</span><span class="tag">${p.tag}</span>
+<div>${md((p['题意']||[]).join(' '))}</div>
+<ul>${(p['思路']||[]).map(x => `<li>${md(x)}</li>`).join('')}</ul>
+<pre><code>${highlight(p.code)}</code></pre>
+</article>`).join('');
+}
+nav.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { filter = b.dataset.t; render(); } });
 render();
 </script>
 </body>

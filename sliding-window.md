@@ -14,12 +14,15 @@
 
 ```cpp
 int minSubArrayLen(int target, vector<int>& nums) {
-    int i = 0, sum = 0, result = INT_MAX;
+    int result = INT_MAX;
+    int sum = 0;
+    int i = 0;
     for (int j = 0; j < nums.size(); j++) {
         sum += nums[j];
         while (sum >= target) {
             result = min(result, j - i + 1);
-            sum -= nums[i++];
+            sum -= nums[i];
+            i++;
         }
     }
     return result == INT_MAX ? 0 : result;
@@ -32,12 +35,16 @@ int minSubArrayLen(int target, vector<int>& nums) {
 
 ```cpp
 int totalFruit(vector<int>& fruits) {
-    unordered_map<int, int> cnt;   // 种类 -> 数量
-    int i = 0, result = 0;
+    unordered_map<int, int> cnt;
+    int result = 0;
+    int i = 0;
     for (int j = 0; j < fruits.size(); j++) {
         cnt[fruits[j]]++;
         while (cnt.size() > 2) {
-            if (--cnt[fruits[i]] == 0) cnt.erase(fruits[i]);
+            cnt[fruits[i]]--;
+            if (cnt[fruits[i]] == 0) {
+                cnt.erase(fruits[i]);
+            }
             i++;
         }
         result = max(result, j - i + 1);

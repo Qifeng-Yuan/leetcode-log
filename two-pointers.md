@@ -8,7 +8,10 @@
 int removeElement(vector<int>& nums, int val) {
     int slow = 0;
     for (int fast = 0; fast < nums.size(); fast++) {
-        if (nums[fast] != val) nums[slow++] = nums[fast];
+        if (nums[fast] != val) {
+            nums[slow] = nums[fast];
+            slow++;
+        }
     }
     return slow;
 }
@@ -20,16 +23,19 @@ int removeElement(vector<int>& nums, int val) {
 
 ```cpp
 vector<int> sortedSquares(vector<int>& nums) {
-    vector<int> result(nums.size());
+    vector<int> result(nums.size(), 0);
     int k = nums.size() - 1;
-    for (int i = 0, j = nums.size() - 1; i <= j;) {
+    int i = 0;
+    int j = nums.size() - 1;
+    while (i <= j) {
         if (nums[i] * nums[i] > nums[j] * nums[j]) {
-            result[k--] = nums[i] * nums[i];
+            result[k] = nums[i] * nums[i];
             i++;
         } else {
-            result[k--] = nums[j] * nums[j];
+            result[k] = nums[j] * nums[j];
             j--;
         }
+        k--;
     }
     return result;
 }

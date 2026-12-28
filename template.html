@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>LeetCode 笔记</title>
-<meta name="claude:search" content="LeetCode 笔记：数组题的单页网页，按类别筛选，每题有难度、类别、思路和彩色高亮的 C++ 代码。">
+<meta name="claude:search" content="LeetCode 笔记：数组题的单页网页，按类别筛选，每题有难度、类别、反思和彩色高亮的 C++ 代码。">
 <style>
 :root{--bg:#f7f7f5;--card:#fff;--fg:#1f2328;--mut:#6b7280;--line:#e5e7eb;--acc:#2563eb;--code:#f6f8fa;--kw:#cf222e;--ty:#0550ae;--fn:#8250df;--num:#b35900;--com:#57806a}
 @media(prefers-color-scheme:dark){:root{--bg:#111315;--card:#1a1d21;--fg:#e6e6e6;--mut:#9aa0a6;--line:#2d3238;--acc:#6ea8fe;--code:#0f1113;--kw:#ff7b72;--ty:#79c0ff;--fn:#d2a8ff;--num:#ffa657;--com:#7fae92}}
@@ -17,6 +17,7 @@ button{font:inherit;cursor:pointer;background:var(--card);color:var(--fg);border
 button.on{background:var(--acc);border-color:var(--acc);color:#fff}
 article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:14px}
 h2{font-size:17px;margin:0 0 6px}h2 a{color:inherit;text-decoration:none}h2 a:hover{color:var(--acc)}
+h3{font-size:14px;margin:12px 0 0}
 .tag{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:99px;padding:0 10px;margin-right:6px;color:var(--mut)}
 .简单{color:#0f9d8a}.中等{color:#c98a00}.困难{color:#e5484d}
 ul{margin:6px 0;padding-left:20px}
@@ -53,8 +54,8 @@ function render() {
   document.getElementById('list').innerHTML = P.filter(p => filter==='全部' || p.tag===filter).map(p => `<article>
 <h2><a href="${p.link}" target="_blank" rel="noopener">${p.id}. ${p.title}</a></h2>
 <span class="tag ${p.difficulty}">${p.difficulty}</span><span class="tag">${p.tag}</span>
-<div>${md((p['题意']||[]).join(' '))}</div>
-<ul>${(p['思路']||[]).map(x => `<li>${md(x)}</li>`).join('')}</ul>
+<h3>反思</h3>
+<ul>${(p['反思']||[]).map(x => `<li>${md(x)}</li>`).join('')}</ul>
 <pre><code>${highlight(p.code)}</code></pre>
 </article>`).join('');
 }

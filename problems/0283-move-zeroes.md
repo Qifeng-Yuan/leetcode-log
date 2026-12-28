@@ -5,10 +5,7 @@ difficulty: 简单
 tag: 双指针
 link: https://leetcode.cn/problems/move-zeroes/
 ---
-## 题意
-原地把 0 移到末尾，非零元素顺序不变。
-
-## 思路
+## 反思
 - `slow` 指向下一个非零元素的位置
 - 遇到非零就 `swap`
 
@@ -17,7 +14,10 @@ link: https://leetcode.cn/problems/move-zeroes/
 void moveZeroes(vector<int>& nums) {
     int slow = 0;
     for (int fast = 0; fast < nums.size(); fast++) {
-        if (nums[fast] != 0) swap(nums[slow++], nums[fast]);
+        if (nums[fast] != 0) {
+            swap(nums[slow], nums[fast]);
+            slow++;
+        }
     }
 }
 ```

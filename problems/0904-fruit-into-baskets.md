@@ -5,22 +5,22 @@ difficulty: 中等
 tag: 滑动窗口
 link: https://leetcode.cn/problems/fruit-into-baskets/
 ---
-## 题意
-最多含两种数的最长连续子数组。
-
-## 思路
-- 哈希表记录窗口里每种的个数
-- 种类超过 2 时从左边移出
+## 反思
+- `fruits[j]` 是当前水果的种类，`cnt[种类]` 是这种水果的数量
 
 ## 代码
 ```cpp
 int totalFruit(vector<int>& fruits) {
-    unordered_map<int, int> cnt;   // 种类 -> 数量
-    int i = 0, result = 0;
+    unordered_map<int, int> cnt;
+    int result = 0;
+    int i = 0;
     for (int j = 0; j < fruits.size(); j++) {
         cnt[fruits[j]]++;
         while (cnt.size() > 2) {
-            if (--cnt[fruits[i]] == 0) cnt.erase(fruits[i]);
+            cnt[fruits[i]]--;
+            if (cnt[fruits[i]] == 0) {
+                cnt.erase(fruits[i]);
+            }
             i++;
         }
         result = max(result, j - i + 1);

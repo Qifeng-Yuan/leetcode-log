@@ -5,22 +5,22 @@ difficulty: 中等
 tag: 滑动窗口
 link: https://leetcode.cn/problems/minimum-size-subarray-sum/
 ---
-## 题意
-正整数数组，和 >= `target` 的最短连续子数组长度。
-
-## 思路
-- `j` 右移加进来
-- 和够了就记录长度并移出左边，用 `while`
+## 反思
+- `result = min(result, j - i + 1)`：窗口和已达到 `target`，用当前窗口长度 `j - i + 1` 更新最短长度
+- `return result == INT_MAX ? 0 : result`：`result` 还是初值说明没有符合条件的子数组，返回 0；否则返回 `result`
 
 ## 代码
 ```cpp
 int minSubArrayLen(int target, vector<int>& nums) {
-    int i = 0, sum = 0, result = INT_MAX;
+    int result = INT_MAX;
+    int sum = 0;
+    int i = 0;
     for (int j = 0; j < nums.size(); j++) {
         sum += nums[j];
         while (sum >= target) {
             result = min(result, j - i + 1);
-            sum -= nums[i++];
+            sum -= nums[i];
+            i++;
         }
     }
     return result == INT_MAX ? 0 : result;
